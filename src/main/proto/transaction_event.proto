@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package com.pms.analytics.proto;
+import "google/protobuf/timestamp.proto";
+option java_multiple_files = true;
+option java_package = "com.pms.analytics.proto";
+option java_outer_classname = "TransactionEventProto";
+
+message TransactionEvent {
+  string transactionId = 1;
+  string tradeId = 2;
+  string portfolioId = 3;
+  string symbol = 4;
+  string side = 5;
+  double buyPrice = 6;
+  double sellPrice = 7;
+  int64 quantity = 8;
+  int64 remainingQuantity = 9;
+  google.protobuf.Timestamp timestamp = 10; // epoch millis
+}
